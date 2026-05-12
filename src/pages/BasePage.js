@@ -83,7 +83,7 @@ export class BasePage {
    * Wait for navigation
    */
   async waitForNavigation() {
-    await this.page.waitForNavigation({ waitUntil: 'networkidle' });
+    await this.page.waitForNavigation({ waitUntil: 'domcontentloaded' });
   }
 
   /**

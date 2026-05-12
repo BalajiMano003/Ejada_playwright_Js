@@ -59,6 +59,8 @@ export class InventoryPage extends BasePage {
   async addProductToCartByIndex(index) {
     const buttons = await this.page.locator(this.addToCartButton);
     await buttons.nth(index).click();
+    // Wait a moment for cart badge to update
+    await this.page.waitForTimeout(500);
   }
 
   /**
@@ -71,6 +73,8 @@ export class InventoryPage extends BasePage {
     });
     const addButton = productElement.locator(this.addToCartButton);
     await addButton.click();
+    // Wait a moment for cart badge to update
+    await this.page.waitForTimeout(500);
   }
 
   /**
@@ -98,6 +102,8 @@ export class InventoryPage extends BasePage {
    * Click cart icon
    */
   async clickCartIcon() {
+    // Wait for page to be ready
+    await this.page.waitForLoadState('domcontentloaded');
     await this.click(this.cartIcon);
   }
 

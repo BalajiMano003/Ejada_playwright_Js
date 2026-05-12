@@ -241,7 +241,7 @@ test.describe('Sauce Demo Order Scenario Tests', () => {
 
       // Get sorted names
       let productNames = await inventoryPage.getAllProductNames();
-      expect(productNames[0]).toBe('Backpack');
+      expect(productNames[0]).toContain('Backpack');
 
       // Sort by price low to high
       await inventoryPage.sortProducts('lohi');

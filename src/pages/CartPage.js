@@ -37,6 +37,12 @@ export class CartPage extends BasePage {
    * @returns {Promise<number>} Number of items in cart
    */
   async getCartItemCount() {
+    // Wait for cart items to be visible (with a short timeout)
+    try {
+      await this.waitForElement(this.cartItem, 5000);
+    } catch (e) {
+      // If no items found, that's okay - return 0
+    }
     return await this.getElementCount(this.cartItem);
   }
 
